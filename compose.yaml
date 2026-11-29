@@ -1,0 +1,52 @@
+services:
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      NOVADISTRIBUIDORA_INSUMOS: /insumos
+      PYTHONDONTWRITEBYTECODE: "1"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./insumos:/insumos:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.22.0
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5002}:5000"
+    volumes:
+      - datos_mlflow:/mlflow
+    command:
+      - mlflow
+      - server
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /mlflow/artifacts
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+volumes:
+  datos_mlflow:

@@ -18,8 +18,22 @@ def obtener_catalogo():
 
 
 def obtener_interprete():
-    # Se reemplazará por la integración real con LangChain y OpenRouter.
-    raise InterpreteNoDisponible("El intérprete aún no está configurado.")
+    import os
+    from app.servicio import interpretar_pedido
+
+    if not os.environ.get("OPENROUTER_API_KEY") or not os.environ.get("OPENROUTER_MODEL"):
+        raise InterpreteNoDisponible("Falta configurar OpenRouter.")
+
+    def ejecutar(solicitud, catalogo):
+        try:
+            return interpretar_pedido(solicitud, catalogo)
+        except Exception as error:
+            raise InterpreteNoDisponible(
+                "No se pudo obtener una interpretación válida. "
+                "El pedido no fue confirmado."
+            ) from error
+
+    return ejecutar
 
 
 app = FastAPI(title="NovaDistribuidora", version="0.1.0")
@@ -44,6 +58,13 @@ def health():
         return {
             "estado": "degradado",
             "motivo": "El catálogo o el intérprete no están disponibles.",
+        }
+    from app.trazabilidad import mlflow_disponible
+
+    if not mlflow_disponible():
+        return {
+            "estado": "degradado",
+            "motivo": "MLflow no está disponible; los pedidos pueden procesarse.",
         }
     return {"estado": "ok"}
 

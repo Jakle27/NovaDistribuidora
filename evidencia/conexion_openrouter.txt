@@ -1,0 +1,9 @@
+Conexión y validación estructurada: correctas
+Modelo: nvidia/nemotron-3.5-super-vl:free
+{
+  "es_pedido": true,
+  "cantidad": 2,
+  "producto": "kola 600"
+}
+Latencia: 1.67 segundos
+Tokens: {"input_tokens": 61, "output_tokens": 175, "total_tokens": 236, "input_token_details": {"audio": 0, "cache_read": 0}, "output_token_details": {"audio": 0, "reasoning": 145}}

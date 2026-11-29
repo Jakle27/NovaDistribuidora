@@ -1,0 +1,28 @@
+Caso: D079
+Mensajes: ['Buenos días don, me manda 2 fardos de kola norte 600 y 3 de agua cristal 600 por favor']
+{
+  "es_pedido": true,
+  "operaciones": [
+    {
+      "accion": "agregar",
+      "texto": "2 fardos de kola norte 600",
+      "candidatos": [
+        "B01"
+      ],
+      "cantidad": 2,
+      "unidad": "venta"
+    },
+    {
+      "accion": "agregar",
+      "texto": "3 de agua cristal 600",
+      "candidatos": [
+        "B07"
+      ],
+      "cantidad": 3,
+      "unidad": "venta"
+    }
+  ]
+}
+Latencia: 29.42 segundos
+Tokens: {"input_tokens": 4631, "output_tokens": 2185, "total_tokens": 6816, "input_token_details": {"audio": 0, "cache_read": 0}, "output_token_details": {"audio": 0, "reasoning": 2075}}
+Interpretación D079: correcta.

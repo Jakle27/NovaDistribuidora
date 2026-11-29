@@ -1,0 +1,2 @@
+Función de registro: True
+Trazas encontradas: 0

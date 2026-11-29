@@ -1,0 +1,30 @@
+Salud inicial: {'estado': 'ok'}
+HTTP: 200
+Latencia completa: 12.77 segundos
+{
+  "cliente_id": "C001",
+  "estado": "confirmado",
+  "lineas": [
+    {
+      "sku": "B01",
+      "cantidad": 2,
+      "precio_unitario": 120.0,
+      "descuento_pct": 0.0,
+      "subtotal": 240.0
+    },
+    {
+      "sku": "B07",
+      "cantidad": 3,
+      "precio_unitario": 60.0,
+      "descuento_pct": 0.0,
+      "subtotal": 180.0
+    }
+  ],
+  "total": 420.0,
+  "fecha_entrega": "2026-11-26",
+  "sustituciones": [],
+  "pendientes": [],
+  "motivos_revision": [],
+  "mensaje_cliente": "¡Gracias por su pedido! 2 × Kola Norte 600 ml; 3 × Agua Pura Cristal 600 ml. Total: Q420.00. Entrega: 2026-11-26."
+}
+Pedido completo D079: coincide con la respuesta oficial.

@@ -1,0 +1,5 @@
+MLflow: 2.22.0
+OpenTelemetry SDK: 1.31.1
+ID recuperado: 519bc6ef178f46faad0a80f1521653c4
+Cantidad de spans: 1
+Persistencia de la traza: verificada.
