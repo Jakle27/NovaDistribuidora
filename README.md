@@ -331,5 +331,3 @@ del LLM ni sustituyen la validación con casos nuevos.
 
 ### Entrega y reproducibilidad
 El repositorio es público e incluye el código, las pruebas automatizadas, los casos propios, las capturas de MLflow y los resultados de la comparación. Los planes recuperados permiten reproducir el análisis sin acceder al volumen original de MLflow. La versión entregada se identifica mediante la etiqueta entrega-lab3. Las credenciales y los insumos oficiales se configuran por separado siguiendo las instrucciones anteriores.
-- Incluir el caché de planes y los resultados para que pueda reproducirse
-  el replay sin el volumen MLflow de la computadora original.
