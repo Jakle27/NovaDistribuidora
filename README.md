@@ -242,8 +242,8 @@ El registro completo de intentos fallidos del intérprete sigue pendiente.
 Estos resultados no constituyen una evaluación completa de los 84 casos.
 
 Siguen pendientes la evaluación restante, los casos propios, la
-comparación de alternativas por calidad, latencia y costo, la revisión
-del mensaje al cliente y la verificación desde un clon limpio.
+comparación de alternativas por calidad, latencia y costo y la revisión
+del mensaje al cliente.
 
 ## 10. Detener y retomar
 
@@ -265,3 +265,19 @@ locales de MLflow.
 - `tests/`: pruebas automatizadas.
 - `evaluacion/casos_propios.jsonl`: casos propios con referencia.
 - `evidencia/`: resultados y comprobaciones.
+
+## 12. Verificación desde un clon limpio
+
+Se verificó una copia obtenida mediante Git, con insumos oficiales
+colocados por separado, puertos y volúmenes independientes.
+
+Las 53 pruebas automatizadas pasaron. La API arrancó, respondió a la
+comprobación de salud y publicó el endpoint de interpretación.
+
+Se utilizó una clave ficticia: esta comprobación no evaluó autenticación
+ni generación real de OpenRouter. La conexión real se verificó por separado.
+
+Evidencias:
+- evidencia/pruebas_clon_limpio.txt
+- evidencia/arranque_clon_limpio.txt
+- evidencia/commit_clon_verificado.txt

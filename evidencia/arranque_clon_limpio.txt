@@ -1,0 +1,5 @@
+Arranque desde clon limpio: correcto.
+Salud: {'estado': 'ok'}
+Endpoint de interpretación: presente.
+Autenticación y generación real del LLM: no evaluadas.
+Se utilizó una clave ficticia y no se consultó OpenRouter.
