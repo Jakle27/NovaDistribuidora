@@ -1,0 +1,25 @@
+test_agotado_sin_sustituto (test_catalogo.PruebasCatalogo.test_agotado_sin_sustituto) ... ok
+test_cliente_desconocido (test_catalogo.PruebasCatalogo.test_cliente_desconocido) ... ok
+test_habitual_ignora_cancelados_y_fechas_futuras (test_catalogo.PruebasCatalogo.test_habitual_ignora_cancelados_y_fechas_futuras) ... ok
+test_producto_desconocido (test_catalogo.PruebasCatalogo.test_producto_desconocido) ... ok
+test_producto_disponible (test_catalogo.PruebasCatalogo.test_producto_disponible) ... ok
+test_sustitucion_con_precio_del_entregado (test_catalogo.PruebasCatalogo.test_sustitucion_con_precio_del_entregado) ... ok
+test_ambiguo_conserva_opcion_agotada (test_pedidos.PruebasPedidos.test_ambiguo_conserva_opcion_agotada) ... ok
+test_conversion_inexacta_no_promete_producto (test_pedidos.PruebasPedidos.test_conversion_inexacta_no_promete_producto) ... ok
+test_credito_excedido_conserva_lineas (test_pedidos.PruebasPedidos.test_credito_excedido_conserva_lineas) ... ok
+test_fuera_de_alcance (test_pedidos.PruebasPedidos.test_fuera_de_alcance) ... ok
+test_suma_repetidos_antes_del_descuento (test_pedidos.PruebasPedidos.test_suma_repetidos_antes_del_descuento) ... ok
+test_sustitucion_agrupa_producto_entregado (test_pedidos.PruebasPedidos.test_sustitucion_agrupa_producto_entregado) ... ok
+test_cantidades_invalidas (test_reglas.PruebasReglas.test_cantidades_invalidas) ... ok
+test_conversion_exacta (test_reglas.PruebasReglas.test_conversion_exacta) ... ok
+test_conversion_inexacta_se_rechaza (test_reglas.PruebasReglas.test_conversion_inexacta_se_rechaza) ... ok
+test_corte_y_visita_estrictamente_posterior (test_reglas.PruebasReglas.test_corte_y_visita_estrictamente_posterior) ... ok
+test_credito_en_limite_y_excedido (test_reglas.PruebasReglas.test_credito_en_limite_y_excedido) ... ok
+test_dias_con_tildes_y_cambio_de_anio (test_reglas.PruebasReglas.test_dias_con_tildes_y_cambio_de_anio) ... ok
+test_mayor_descuento_por_categoria (test_reglas.PruebasReglas.test_mayor_descuento_por_categoria) ... ok
+test_redondeo_mitad_hacia_arriba (test_reglas.PruebasReglas.test_redondeo_mitad_hacia_arriba) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.102s
+
+OK

@@ -1,0 +1,13 @@
+test_cantidades_invalidas (test_reglas.PruebasReglas.test_cantidades_invalidas) ... ok
+test_conversion_exacta (test_reglas.PruebasReglas.test_conversion_exacta) ... ok
+test_conversion_inexacta_se_rechaza (test_reglas.PruebasReglas.test_conversion_inexacta_se_rechaza) ... ok
+test_corte_y_visita_estrictamente_posterior (test_reglas.PruebasReglas.test_corte_y_visita_estrictamente_posterior) ... ok
+test_credito_en_limite_y_excedido (test_reglas.PruebasReglas.test_credito_en_limite_y_excedido) ... ok
+test_dias_con_tildes_y_cambio_de_anio (test_reglas.PruebasReglas.test_dias_con_tildes_y_cambio_de_anio) ... ok
+test_mayor_descuento_por_categoria (test_reglas.PruebasReglas.test_mayor_descuento_por_categoria) ... ok
+test_redondeo_mitad_hacia_arriba (test_reglas.PruebasReglas.test_redondeo_mitad_hacia_arriba) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
