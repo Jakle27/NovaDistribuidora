@@ -1,0 +1,34 @@
+{
+  "archivo": "evidencia/evaluacion_completa_prompt_v2.jsonl",
+  "casos_previstos": 84,
+  "casos_intentados": 32,
+  "respuestas_http_200": 31,
+  "coincidencias": 30,
+  "discrepancias_con_respuesta": [
+    "D028"
+  ],
+  "errores_de_ejecucion": [
+    {
+      "id": "D032",
+      "http": 503,
+      "error": "{\"detail\":\"No se pudo obtener una interpretación válida. El pedido no fue confirmado.\"}"
+    }
+  ],
+  "coincidencia_sobre_respuestas_200_pct": 96.77,
+  "latencia_media_http_200_s": 7.818,
+  "latencia_p95_http_200_s": 17.409,
+  "casos_intentados_por_tipo": {
+    "unidades": 2,
+    "fuera_de_alcance": 1,
+    "ambiguo": 5,
+    "audio": 1,
+    "simple": 9,
+    "credito": 3,
+    "habitual": 5,
+    "sin_cantidad": 2,
+    "correccion": 2,
+    "agotado": 2
+  },
+  "evaluacion_completa": false,
+  "alcance": "Comparación de campos estructurados. El texto de pendientes no se compara literalmente. El mensaje al cliente solo se comprueba como no vacío; su coherencia requiere otra revisión."
+}

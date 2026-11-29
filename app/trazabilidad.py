@@ -42,7 +42,7 @@ def registrar_traza(entrada, plan, salida, tokens, inicio_ms, duracion_ms):
             attributes={
                 "plan": plan,
                 "modelo": os.environ.get("OPENROUTER_MODEL", ""),
-                "version_prompt": "v1",
+                "version_prompt": "v2",
                 "tokens": tokens,
                 "latencia_procesamiento_ms": duracion_ms,
             },

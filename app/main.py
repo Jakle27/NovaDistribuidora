@@ -28,6 +28,18 @@ def obtener_interprete():
         try:
             return interpretar_pedido(solicitud, catalogo)
         except Exception as error:
+            import logging
+            import traceback
+
+            ubicaciones = [
+                f"{marco.filename}:{marco.lineno}:{marco.name}"
+                for marco in traceback.extract_tb(error.__traceback__)[-5:]
+            ]
+            logging.getLogger(__name__).warning(
+                "Fallo de interpretación: tipo=%s ubicaciones=%s",
+                type(error).__name__,
+                ubicaciones,
+            )
             raise InterpreteNoDisponible(
                 "No se pudo obtener una interpretación válida. "
                 "El pedido no fue confirmado."

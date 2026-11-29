@@ -61,8 +61,13 @@ puedes reconocer faltas ortográficas y nombres coloquiales.
 Para cada operación:
 - texto: fragmento del mensaje que permite justificarla.
 - candidatos: SKU del catálogo que corresponden al producto solicitado.
-- Si hay varias presentaciones posibles, conserva todas las opciones.
-  No elimines opciones por disponibilidad.
+- Si hay varios productos o presentaciones posibles, conserva todas
+  las opciones compatibles de TODO el catálogo, incluso entre categorías.
+- Una palabra genérica puede nombrar productos de categorías distintas.
+  No limites los candidatos a una sola categoría por costumbre.
+- Evalúa cada mención por separado: otros productos del pedido no resuelven
+  una mención genérica, salvo que el cliente la aclare explícitamente.
+- No elimines opciones por disponibilidad.
 - Si el producto no existe, candidatos es una lista vacía.
 - No sustituyas productos agotados: Python resolverá la disponibilidad.
 - agregar: una nueva mención suma cantidad.
@@ -112,9 +117,9 @@ def interpretar_plan(solicitud, catalogo):
             "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"
         ),
         temperature=0,
-        timeout=60,
+        timeout=90,
         max_retries=0,
-        max_tokens=4096,
+        max_tokens=int(os.environ.get("LLM_MAX_TOKENS", "8192")),
         extra_body={"provider": {"require_parameters": True}},
     )
 
@@ -131,6 +136,17 @@ def interpretar_plan(solicitud, catalogo):
     ])
 
     if resultado["parsing_error"] or resultado["parsed"] is None:
+        import logging
+
+        raw = resultado.get("raw")
+        metadata = getattr(raw, "response_metadata", {}) or {}
+        uso = getattr(raw, "usage_metadata", {}) or {}
+        logging.getLogger(__name__).warning(
+            "Salida estructurada inválida: tipo=%s finalizacion=%s tokens=%s",
+            type(resultado.get("parsing_error")).__name__,
+            metadata.get("finish_reason", "no informado"),
+            uso.get("total_tokens", "no informado"),
+        )
         raise ValueError("La respuesta del LLM no cumple el esquema.")
 
     plan = resultado["parsed"]

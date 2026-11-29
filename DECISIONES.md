@@ -56,3 +56,33 @@ No se presupone que un LLM produzca siempre el mismo texto.
 - Instalación y ejecución desde un clon limpio.
 
 Los resultados pendientes no se consideran comprobados.
+
+## Evaluación parcial del prompt v2
+
+La ejecución registrada procesó 32 intentos: 30 coincidencias con la
+referencia, una discrepancia de interpretación en D028 y un error de
+servicio en D032. No constituye una evaluación completa de los 84 casos.
+
+En D028 se eligió una presentación de Naranjita que el cliente no indicó.
+La política exige conservar B04 y B05 como opciones y solicitar revisión.
+La prueba del motor verifica el tratamiento de esa ambigüedad cuando
+el intérprete entrega ambos candidatos. No demuestra que el LLM siempre
+los identifique correctamente.
+
+En D032 el proveedor respondió HTTP 429. La API devolvió HTTP 503 sin
+confirmar el pedido. El intento se conserva como fallo de disponibilidad.
+No se realizan reintentos automáticos ilimitados ni se sustituyen
+resultados incorrectos por nuevos intentos.
+
+La continuación de esta evaluación debe mantener el mismo modelo,
+prompt v2 y límite de 8192 tokens. Los resultados se guardarán en otro
+archivo. Los casos con HTTP 200 no se repetirán para reemplazar su
+resultado original.
+
+## Alcance de la validación estructural
+
+Las pruebas rechazan cantidades inválidas, campos comerciales ajenos
+al esquema, acciones no permitidas y SKU inexistentes. Estas barreras
+no garantizan que el LLM reconozca todos los candidatos posibles.
+Esa capacidad se mide mediante evaluaciones con mensajes reales
+de desarrollo y casos propios.
