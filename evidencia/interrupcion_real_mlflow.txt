@@ -1,0 +1,4 @@
+Salud: 200 {'estado': 'degradado', 'motivo': 'MLflow no está disponible; los pedidos pueden procesarse.'}
+Pedido: 200 {'cliente_id': 'C001', 'estado': 'confirmado', 'lineas': [{'sku': 'B01', 'cantidad': 2, 'precio_unitario': 120.0, 'descuento_pct': 0.0, 'subtotal': 240.0}], 'total': 240.0, 'fecha_entrega': '2026-11-26', 'sustituciones': [], 'pendientes': [], 'motivos_revision': [], 'mensaje_cliente': '¡Gracias por su pedido! 2 × Kola Norte 600 ml. Total: Q240.00. Entrega: 2026-11-26.'}
+Interrupción real de MLflow: prueba correcta.
+El LLM fue simulado; no se realizaron llamadas a OpenRouter.

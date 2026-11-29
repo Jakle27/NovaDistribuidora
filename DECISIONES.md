@@ -86,3 +86,19 @@ al esquema, acciones no permitidas y SKU inexistentes. Estas barreras
 no garantizan que el LLM reconozca todos los candidatos posibles.
 Esa capacidad se mide mediante evaluaciones con mensajes reales
 de desarrollo y casos propios.
+
+## Interrupción real de MLflow
+
+Se detuvo el contenedor de MLflow y se verificó la API mediante TestClient
+en un contenedor de prueba. Se utilizaron el catálogo y el motor reales;
+solo la interpretación del LLM fue simulada.
+
+Durante la interrupción, /health respondió HTTP 200 con estado degradado.
+El pedido respondió HTTP 200, estado confirmado y total Q240.00.
+Después se inició MLflow y se comprobó su recuperación con HTTP 200.
+
+Evidencias:
+- evidencia/interrupcion_real_mlflow.txt
+- evidencia/recuperacion_mlflow.txt
+
+Esta prueba no realizó solicitudes a OpenRouter.
