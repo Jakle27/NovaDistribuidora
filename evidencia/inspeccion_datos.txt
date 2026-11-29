@@ -1,0 +1,205 @@
+
+======================================================================
+ARCHIVO: clientes.parquet
+Filas: 40
+
+Columnas y tipos:
+cliente_id         object
+nombre_tienda      object
+propietario        object
+municipio          object
+dias_visita        object
+limite_credito      int64
+saldo_pendiente     int64
+
+Valores faltantes:
+cliente_id         0
+nombre_tienda      0
+propietario        0
+municipio          0
+dias_visita        0
+limite_credito     0
+saldo_pendiente    0
+
+Primeras cinco filas:
+cliente_id         nombre_tienda      propietario          municipio      dias_visita  limite_credito  saldo_pendiente
+      C001   Tienda La Bendición      Marta López              Mixco     lunes,jueves            8000             1200
+      C002 Abarrotería Don Chema José María Pérez Guatemala (zona 6)   martes,viernes           12000             2500
+      C003   Tienda Mi Esperanza         Rosa Ajú        Villa Nueva miércoles,sábado            6000              800
+      C004    Despensa El Carmen   Carmen Morales  San Miguel Petapa     lunes,jueves           10000             3000
+      C005   Tienda Los Cipreses Juan Carlos Tzul          Chinautla   martes,viernes            7000             1500
+
+======================================================================
+ARCHIVO: historial_pedidos.parquet
+Filas: 976
+
+Columnas y tipos:
+pedido_id                object
+cliente_id               object
+fecha_entrega    datetime64[ms]
+sku                      object
+cantidad                  int64
+estado                   object
+
+Valores faltantes:
+pedido_id        0
+cliente_id       0
+fecha_entrega    0
+sku              0
+cantidad         0
+estado           0
+
+Primeras cinco filas:
+pedido_id cliente_id fecha_entrega sku  cantidad    estado
+PED-00001       C001    2026-10-26 A05         2 entregado
+PED-00001       C001    2026-10-26 A16         4 entregado
+PED-00001       C001    2026-10-26 S02         3 entregado
+PED-00002       C001    2026-10-29 A16         2 entregado
+PED-00003       C001    2026-11-02 A05         2 entregado
+
+======================================================================
+ARCHIVO: precios_escala.parquet
+Filas: 8
+
+Columnas y tipos:
+categoria          object
+cantidad_minima     int64
+descuento_pct       int64
+
+Valores faltantes:
+categoria          0
+cantidad_minima    0
+descuento_pct      0
+
+Primeras cinco filas:
+categoria  cantidad_minima  descuento_pct
+  bebidas               10              3
+  bebidas               20              5
+abarrotes                5              2
+abarrotes               10              4
+   snacks               10              3
+
+======================================================================
+ARCHIVO: productos.parquet
+Filas: 44
+
+Columnas y tipos:
+sku                      object
+nombre                   object
+marca                    object
+categoria                object
+presentacion             object
+unidad_venta             object
+unidades_por_empaque      int64
+precio                  float64
+disponible                 bool
+sustituto_sku            object
+
+Valores faltantes:
+sku                      0
+nombre                   0
+marca                    0
+categoria                0
+presentacion             0
+unidad_venta             0
+unidades_por_empaque     0
+precio                   0
+disponible               0
+sustituto_sku           40
+
+Primeras cinco filas:
+sku            nombre      marca categoria presentacion unidad_venta  unidades_por_empaque  precio  disponible sustituto_sku
+B01 Kola Norte 600 ml Kola Norte   bebidas       600 ml        fardo                    24   120.0        True          None
+B02  Kola Norte 1.5 L Kola Norte   bebidas        1.5 L        fardo                    12   144.0        True          None
+B03    Kola Norte 3 L Kola Norte   bebidas          3 L        fardo                     6   132.0       False           B02
+B04  Naranjita 600 ml  Naranjita   bebidas       600 ml        fardo                    24   110.0        True          None
+B05   Naranjita 1.5 L  Naranjita   bebidas        1.5 L        fardo                    12   132.0        True          None
+
+======================================================================
+ARCHIVO: sinonimos.parquet
+Filas: 50
+
+Columnas y tipos:
+sku      object
+alias    object
+
+Valores faltantes:
+sku      0
+alias    0
+
+Primeras cinco filas:
+sku                 alias
+B01        kola norte 600
+B01              kola 600
+B02        kola norte 1.5
+B02 kola de litro y medio
+B03   kola norte 3 litros
+
+======================================================================
+EJEMPLOS DE DESARROLLO: 84 casos
+
+Primeros dos casos completos:
+{
+  "id": "D001",
+  "tipo": "unidades",
+  "entrada": {
+    "cliente_id": "C029",
+    "fecha_hora": "2026-11-28T14:53",
+    "mensajes": [
+      "buenas tardes don, me hace favor de mandarme 72 botellas de agua pura cristal 600 ml, 3 de jugo huerto naranja y 5 shampoo birsa sobre 10 ml. eso sería todo"
+    ]
+  },
+  "esperado": {
+    "estado": "confirmado",
+    "lineas": [
+      {
+        "sku": "B07",
+        "cantidad": 3,
+        "precio_unitario": 60.0,
+        "descuento_pct": 0,
+        "subtotal": 180.0
+      },
+      {
+        "sku": "B09",
+        "cantidad": 3,
+        "precio_unitario": 96.0,
+        "descuento_pct": 0,
+        "subtotal": 288.0
+      },
+      {
+        "sku": "P02",
+        "cantidad": 5,
+        "precio_unitario": 36.0,
+        "descuento_pct": 0,
+        "subtotal": 180.0
+      }
+    ],
+    "total": 648.0,
+    "fecha_entrega": "2026-12-05",
+    "sustituciones": [],
+    "pendientes": [],
+    "motivos_revision": []
+  }
+}
+{
+  "id": "D002",
+  "tipo": "fuera_de_alcance",
+  "entrada": {
+    "cliente_id": "C023",
+    "fecha_hora": "2026-11-27T14:40",
+    "mensajes": [
+      "Gracias don, ya me llegó todo completo 👍 saludos"
+    ]
+  },
+  "esperado": {
+    "estado": "fuera_de_alcance",
+    "lineas": [],
+    "total": 0.0,
+    "fecha_entrega": null,
+    "sustituciones": [],
+    "pendientes": [],
+    "motivos_revision": []
+  }
+}
+
+Inspección terminada.
