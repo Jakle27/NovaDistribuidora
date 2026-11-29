@@ -1,0 +1,72 @@
+ Container novadistribuidora-lab3-api-run-6bfdfccf443b Creating
+ Container novadistribuidora-lab3-api-run-6bfdfccf443b Created
+Página 1: 20 referencias; planes recuperados 0
+Recuperado: D031
+Recuperado: D030
+Recuperado: D029
+Recuperado: D028
+Recuperado: D027
+Recuperado: D026
+Recuperado: D025
+Recuperado: D024
+Recuperado: D023
+Recuperado: D022
+Recuperado: D021
+Recuperado: D020
+Recuperado: D019
+Recuperado: D018
+Recuperado: D017
+Recuperado: D016
+Recuperado: D015
+Recuperado: D014
+Recuperado: D013
+Página 2: 20 referencias; planes recuperados 19
+Recuperado: D012
+Recuperado: D011
+Recuperado: D010
+Recuperado: D009
+Recuperado: D008
+Recuperado: D007
+Recuperado: D006
+Recuperado: D005
+Recuperado: D004
+Recuperado: D003
+Recuperado: D002
+Recuperado: D001
+{
+  "metodo": "Replay pareado de planes LLM reales; misma interpretación para ambas arquitecturas. No son nuevas generaciones ni una evaluación independiente de los 84 casos.",
+  "casos_pareados": 31,
+  "http_200_en_archivo_origen": 31,
+  "llamadas_nuevas_openrouter": 0,
+  "costo_adicional_llm_usd": 0,
+  "variantes": {
+    "base": {
+      "correctos": 30,
+      "total": 31,
+      "coincidencia_pct": 96.77,
+      "latencia_python_media_ms": 0.6888,
+      "latencia_http_original_media_s": 7.818,
+      "costo_llm_adicional_usd": 0,
+      "fallos": [
+        "D028"
+      ]
+    },
+    "verificada": {
+      "correctos": 30,
+      "total": 31,
+      "coincidencia_pct": 96.77,
+      "latencia_python_media_ms": 0.8939,
+      "latencia_http_original_media_s": 7.818,
+      "costo_llm_adicional_usd": 0,
+      "fallos": [
+        "D013"
+      ]
+    }
+  },
+  "nota_costo": "El replay no genera tokens. El costo original y los tokens son compartidos, no se suman como dos consumos. Los tokens recuperados se conservan por caso; no se inventan valores ausentes."
+}
+🏃 View run base at: http://mlflow:5000/#/experiments/2/runs/5c11d7bded6d4dde96443b6f17230e05
+🧪 View experiment at: http://mlflow:5000/#/experiments/2
+🏃 View run verificada at: http://mlflow:5000/#/experiments/2/runs/8a7309e8c0544c2983184473380d9cf2
+🧪 View experiment at: http://mlflow:5000/#/experiments/2
+Comparación registrada en MLflow.

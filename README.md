@@ -223,8 +223,9 @@ El script correspondiente es:
 Debe ejecutarse mediante el procedimiento de contenedor de prueba;
 necesita HTTPX y MLflow detenido. No utiliza el modelo real.
 
-Actualmente las trazas de pedidos exitosos están verificadas.
-El registro completo de intentos fallidos del intérprete sigue pendiente.
+Las trazas de pedidos exitosos y de un error simulado fueron guardadas
+y recuperadas. Los errores del intérprete se registran desde la actualización
+correspondiente; no se reconstruyen retroactivamente los fallos históricos.
 
 ## 9. Resultados y limitaciones actuales
 
@@ -281,3 +282,60 @@ Evidencias:
 - evidencia/pruebas_clon_limpio.txt
 - evidencia/arranque_clon_limpio.txt
 - evidencia/commit_clon_verificado.txt
+
+## 13. Actualización consolidada y comparación sin consumir cuota
+
+Ejecutar desde la raíz:
+
+    bash scripts/cierre_sin_llm.sh
+
+El procedimiento ejecuta las pruebas actualizadas (66 métodos; uno incluye
+los ocho casos propios con planes controlados), recrea los servicios y
+compara dos arquitecturas reutilizando planes reales ya guardados en MLflow.
+No llama a OpenRouter. La comparación depende de conservar el volumen MLflow
+que contiene las trazas históricas; un clon nuevo no tendrá esas trazas.
+
+Los datos recuperados se guardan en:
+
+    evidencia/planes_recuperados_v2.jsonl
+
+Los resultados se guardan en:
+
+    evidencia/comparacion_arquitecturas.json
+    evidencia/comparacion_arquitecturas.jsonl
+
+La comparación también crea runs en el experimento
+`NovaDistribuidora - comparación de arquitecturas`.
+
+Para reproducir la comparación desde el caché publicado, sin necesitar
+el servidor original ni consultar el LLM:
+
+    docker compose run --rm --no-deps \
+      -v "$PWD/evidencia:/app/evidencia" \
+      api python -m scripts.comparar_trazas --solo-cache
+
+Si no existen planes recuperados, el script se detiene y no inventa
+resultados. La comparación mide calidad de campos y latencia Python sobre
+los mismos planes. La inferencia y los tokens originales son compartidos;
+no se contabilizan como dos nuevas generaciones. Las limitaciones se
+explican en DECISIONES.md.
+
+La variante por defecto es `verificada`: revisa ciertas menciones genéricas
+contra nombres y alias del catálogo antes de confirmar una presentación.
+Para continuar la evaluación histórica del prompt v2 sin esta verificación,
+configurar `LLM_VARIANTE=base` en .env y recrear la API antes de continuar.
+
+Los resultados históricos de las secciones anteriores siguen siendo
+parciales. Las pruebas actualizadas no completan la evaluación pendiente
+del LLM ni sustituyen la validación con casos nuevos.
+
+### Publicación y evidencia para la entrega
+
+- Publicar el repositorio con acceso para el equipo docente.
+- Confirmar acceso al enlace desde una ventana privada.
+- Guardar capturas de Traces (pedido real y error) y de los dos runs de
+  comparación, si se recuperaron planes, dentro de evidencia/.
+- No incluir claves ni .env en las capturas o en Git.
+- Crear la etiqueta `entrega-lab3` únicamente sobre el commit final revisado.
+- Incluir el caché de planes y los resultados para que pueda reproducirse
+  el replay sin el volumen MLflow de la computadora original.

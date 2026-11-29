@@ -6,7 +6,14 @@ from app.pedidos import construir_pedido
 from app.reglas import CantidadNoConvertible, convertir_cantidad
 
 
-def ejecutar_plan(solicitud, catalogo, plan):
+def ejecutar_plan(solicitud, catalogo, plan, verificar_ambiguedad=None):
+    import os
+    from app.ambiguedad import verificar_plan
+
+    if verificar_ambiguedad is None:
+        verificar_ambiguedad = os.environ.get("LLM_VARIANTE", "verificada") == "verificada"
+    if verificar_ambiguedad:
+        plan = verificar_plan(plan, catalogo)
     catalogo.cliente(solicitud.cliente_id)
     operaciones = []
     pendientes = []
@@ -54,6 +61,8 @@ def ejecutar_plan(solicitud, catalogo, plan):
                 op.unidad,
             )
         except CantidadNoConvertible:
+            if op.accion == "establecer":
+                operaciones.append({"accion": "quitar", "sku": sku})
             pendientes.append({
                 "motivo": "cantidad_no_convertible",
                 "texto": op.texto,
@@ -92,15 +101,34 @@ def ejecutar_plan(solicitud, catalogo, plan):
 
 
 def interpretar_pedido(solicitud, catalogo):
+    import logging
     import time
-    from app.trazabilidad import registrar_traza
+    from app.trazabilidad import registrar_traza, registrar_fallo
 
     inicio_ms = int(time.time() * 1000)
     inicio = time.perf_counter()
-    plan, tokens = interpretar_plan(solicitud, catalogo)
-    respuesta = ejecutar_plan(solicitud, catalogo, plan)
-    duracion_ms = int((time.perf_counter() - inicio) * 1000)
+    plan = None
 
+    try:
+        plan, tokens = interpretar_plan(solicitud, catalogo)
+        respuesta = ejecutar_plan(solicitud, catalogo, plan)
+    except Exception as error:
+        duracion_ms = int((time.perf_counter() - inicio) * 1000)
+        try:
+            registrar_fallo(
+                solicitud.model_dump(),
+                type(error).__name__,
+                inicio_ms,
+                duracion_ms,
+                plan.model_dump() if plan is not None else None,
+            )
+        except Exception:
+            logging.getLogger(__name__).warning(
+                "Falló el registro; se conserva el error original."
+            )
+        raise
+
+    duracion_ms = int((time.perf_counter() - inicio) * 1000)
     registrar_traza(
         solicitud.model_dump(),
         plan.model_dump(),

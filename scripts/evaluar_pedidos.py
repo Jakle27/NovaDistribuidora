@@ -37,9 +37,13 @@ parser.add_argument("--todos", action="store_true")
 parser.add_argument("--base-url", default="http://127.0.0.1:8000")
 parser.add_argument("--salida", default="evidencia/evaluacion_muestra_v1.jsonl")
 parser.add_argument("--ids", nargs="+")
-parser.add_argument("--continuar-desde")
+parser.add_argument("--continuar-desde", nargs="+")
 parser.add_argument("--casos", default="insumos/ejemplos/mensajes_dev.jsonl")
+parser.add_argument("--limite", type=int, default=0)
+parser.add_argument("--pausa", type=float, default=4)
 args = parser.parse_args()
+if args.limite < 0 or args.pausa < 0:
+    parser.error("Límite y pausa deben ser no negativos.")
 
 ruta = Path(args.casos)
 with ruta.open(encoding="utf-8-sig") as archivo:
@@ -58,11 +62,10 @@ if args.ids:
         raise SystemExit("Algún identificador solicitado no existe.")
 
 if args.continuar_desde:
-    anterior = Path(args.continuar_desde)
-    with anterior.open(encoding="utf-8") as archivo:
-        previos = [
-            json.loads(linea) for linea in archivo if linea.strip()
-        ]
+    previos = []
+    for nombre in args.continuar_desde:
+        with Path(nombre).open(encoding="utf-8") as archivo:
+            previos.extend(json.loads(linea) for linea in archivo if linea.strip())
 
     # Conservar todos los casos con respuesta HTTP 200,
     # incluidos los incorrectos. No se sustituyen por nuevos intentos.
@@ -73,6 +76,11 @@ if args.continuar_desde:
         caso for caso in seleccion if caso["id"] not in completados
     ]
     print("Casos pendientes de ejecutar:", len(seleccion), flush=True)
+
+if args.limite:
+    seleccion = seleccion[:args.limite]
+if not seleccion:
+    raise SystemExit("No hay casos pendientes para la selección indicada.")
 
 salida = Path(args.salida)
 salida.parent.mkdir(parents=True, exist_ok=True)
@@ -168,7 +176,7 @@ with salida.open("x", encoding="utf-8") as archivo:
             break
 
         if indice < len(seleccion):
-            time.sleep(3)
+            time.sleep(args.pausa)
 
 print(f"\nCasos completados: {len(resultados)}/{len(seleccion)}")
 print(f"Casos correctos: {correctos}/{len(resultados)}")

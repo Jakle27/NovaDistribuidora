@@ -1,0 +1,77 @@
+Verificación en entorno de revisión Python 3.11; no es la ejecución Docker del usuario.
+Datos: insumos oficiales. Sin llamadas a OpenRouter.
+test_aceite_conserva_agotado (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_aceite_conserva_agotado) ... ok
+test_correccion_inexacta_no_conserva_cantidad_anterior (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_correccion_inexacta_no_conserva_cantidad_anterior) ... ok
+test_d028_revisa_presentacion_omitida_aunque_llm_elija (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_d028_revisa_presentacion_omitida_aunque_llm_elija) ... ok
+test_pasta_cruza_categorias (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_pasta_cruza_categorias) ... ok
+test_plan_original_no_muta (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_plan_original_no_muta) ... ok
+test_presentacion_explicita_no_se_expande (test_ambiguedad_catalogo.PruebasAmbiguedadCatalogo.test_presentacion_explicita_no_se_expande) ... ok
+test_cliente_desconocido_404_sin_llamar_interprete (test_api.PruebasAPI.test_cliente_desconocido_404_sin_llamar_interprete) ... ok
+test_entrada_invalida_422_sin_llamar_interprete (test_api.PruebasAPI.test_entrada_invalida_422_sin_llamar_interprete) ... ok
+test_interprete_no_disponible_503 (test_api.PruebasAPI.test_interprete_no_disponible_503) ... ok
+test_pedido_valido_200_con_motor_real (test_api.PruebasAPI.test_pedido_valido_200_con_motor_real) ... ok
+test_salud_degradada_200 (test_api.PruebasAPI.test_salud_degradada_200) ... ok
+test_mensaje_confirmado_coincide_con_importe_y_fecha (test_casos_propios_motor.PruebasCasosPropiosMotor.test_mensaje_confirmado_coincide_con_importe_y_fecha) ... ok
+test_mensaje_revision_no_confirma_entrega (test_casos_propios_motor.PruebasCasosPropiosMotor.test_mensaje_revision_no_confirma_entrega) ... ok
+test_ocho_casos_propios_con_planes_controlados (test_casos_propios_motor.PruebasCasosPropiosMotor.test_ocho_casos_propios_con_planes_controlados) ... ok
+test_salida_total_inconsistente_se_rechaza (test_casos_propios_motor.PruebasCasosPropiosMotor.test_salida_total_inconsistente_se_rechaza) ... ok
+test_agotado_sin_sustituto (test_catalogo.PruebasCatalogo.test_agotado_sin_sustituto) ... ok
+test_cliente_desconocido (test_catalogo.PruebasCatalogo.test_cliente_desconocido) ... ok
+test_habitual_ignora_cancelados_y_fechas_futuras (test_catalogo.PruebasCatalogo.test_habitual_ignora_cancelados_y_fechas_futuras) ... ok
+test_producto_desconocido (test_catalogo.PruebasCatalogo.test_producto_desconocido) ... ok
+test_producto_disponible (test_catalogo.PruebasCatalogo.test_producto_disponible) ... ok
+test_sustitucion_con_precio_del_entregado (test_catalogo.PruebasCatalogo.test_sustitucion_con_precio_del_entregado) ... ok
+test_campos_extra_se_rechazan (test_esquemas.PruebasEsquemas.test_campos_extra_se_rechazan) ... ok
+test_campos_obligatorios (test_esquemas.PruebasEsquemas.test_campos_obligatorios) ... ok
+test_cliente_invalido (test_esquemas.PruebasEsquemas.test_cliente_invalido) ... ok
+test_conserva_mensajes_y_orden (test_esquemas.PruebasEsquemas.test_conserva_mensajes_y_orden) ... ok
+test_fechas_invalidas (test_esquemas.PruebasEsquemas.test_fechas_invalidas) ... ok
+test_mensajes_invalidos (test_esquemas.PruebasEsquemas.test_mensajes_invalidos) ... ok
+test_error_del_interprete_se_registra_y_se_conserva (test_fallos_interprete.PruebasFallosInterprete.test_error_del_interprete_se_registra_y_se_conserva) ... ok
+test_mlflow_no_reemplaza_error_original (test_fallos_interprete.PruebasFallosInterprete.test_mlflow_no_reemplaza_error_original) ... Falló el registro; se conserva el error original.
+ok
+test_traza_fallida_termina_con_estado_error (test_fallos_interprete.PruebasFallosInterprete.test_traza_fallida_termina_con_estado_error) ... /tmp/lab3env/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+ok
+test_accion_desconocida_se_rechaza (test_operaciones.PruebasOperaciones.test_accion_desconocida_se_rechaza) ... ok
+test_conversion_antes_de_sumar (test_operaciones.PruebasOperaciones.test_conversion_antes_de_sumar) ... ok
+test_correccion_reemplaza_y_no_suma (test_operaciones.PruebasOperaciones.test_correccion_reemplaza_y_no_suma) ... ok
+test_exclusion_elimina_solo_el_producto_indicado (test_operaciones.PruebasOperaciones.test_exclusion_elimina_solo_el_producto_indicado) ... ok
+test_habitual_con_exclusion_y_agregado (test_operaciones.PruebasOperaciones.test_habitual_con_exclusion_y_agregado) ... ok
+test_solicitudes_repetidas_no_acumulan_ni_mutan (test_operaciones.PruebasOperaciones.test_solicitudes_repetidas_no_acumulan_ni_mutan) ... ok
+test_ambiguo_conserva_opcion_agotada (test_pedidos.PruebasPedidos.test_ambiguo_conserva_opcion_agotada) ... ok
+test_conversion_inexacta_no_promete_producto (test_pedidos.PruebasPedidos.test_conversion_inexacta_no_promete_producto) ... ok
+test_credito_excedido_conserva_lineas (test_pedidos.PruebasPedidos.test_credito_excedido_conserva_lineas) ... ok
+test_fuera_de_alcance (test_pedidos.PruebasPedidos.test_fuera_de_alcance) ... ok
+test_suma_repetidos_antes_del_descuento (test_pedidos.PruebasPedidos.test_suma_repetidos_antes_del_descuento) ... ok
+test_sustitucion_agrupa_producto_entregado (test_pedidos.PruebasPedidos.test_sustitucion_agrupa_producto_entregado) ... ok
+test_registra_plan_sin_combinacion_incompatible (test_registro_exitoso.PruebaRegistroExitoso.test_registra_plan_sin_combinacion_incompatible) ... ok
+test_cantidades_invalidas (test_reglas.PruebasReglas.test_cantidades_invalidas) ... ok
+test_conversion_exacta (test_reglas.PruebasReglas.test_conversion_exacta) ... ok
+test_conversion_inexacta_se_rechaza (test_reglas.PruebasReglas.test_conversion_inexacta_se_rechaza) ... ok
+test_corte_y_visita_estrictamente_posterior (test_reglas.PruebasReglas.test_corte_y_visita_estrictamente_posterior) ... ok
+test_credito_en_limite_y_excedido (test_reglas.PruebasReglas.test_credito_en_limite_y_excedido) ... ok
+test_dias_con_tildes_y_cambio_de_anio (test_reglas.PruebasReglas.test_dias_con_tildes_y_cambio_de_anio) ... ok
+test_mayor_descuento_por_categoria (test_reglas.PruebasReglas.test_mayor_descuento_por_categoria) ... ok
+test_redondeo_mitad_hacia_arriba (test_reglas.PruebasReglas.test_redondeo_mitad_hacia_arriba) ... ok
+test_ambiguo_y_no_existente_requieren_revision (test_servicio.PruebasServicio.test_ambiguo_y_no_existente_requieren_revision) ... ok
+test_cantidad_inexacta_se_deriva_a_revision (test_servicio.PruebasServicio.test_cantidad_inexacta_se_deriva_a_revision) ... ok
+test_consulta_fuera_de_alcance (test_servicio.PruebasServicio.test_consulta_fuera_de_alcance) ... ok
+test_correccion_resuelve_cantidad_inexacta (test_servicio.PruebasServicio.test_correccion_resuelve_cantidad_inexacta) ... ok
+test_plan_se_convierte_en_pedido (test_servicio.PruebasServicio.test_plan_se_convierte_en_pedido) ... ok
+test_fallo_de_conexion_no_propaga_error (test_trazabilidad.PruebasTrazabilidad.test_fallo_de_conexion_no_propaga_error) ... No se pudo registrar la traza en MLflow.
+ok
+test_pedido_se_devuelve_con_mlflow_interrumpido (test_trazabilidad.PruebasTrazabilidad.test_pedido_se_devuelve_con_mlflow_interrumpido) ... ok
+test_salud_refleja_interrupcion_mlflow (test_trazabilidad.PruebasTrazabilidad.test_salud_refleja_interrupcion_mlflow) ... ok
+test_accion_no_permitida (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_accion_no_permitida) ... ok
+test_candidatos_repetidos_se_rechazan (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_candidatos_repetidos_se_rechazan) ... ok
+test_cantidad_invalida_del_llm (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_cantidad_invalida_del_llm) ... ok
+test_naranjitas_ambiguas_no_se_confirman (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_naranjitas_ambiguas_no_se_confirman) ... ok
+test_plan_fuera_de_alcance_no_admite_productos (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_plan_fuera_de_alcance_no_admite_productos) ... ok
+test_precio_inventado_no_es_campo_admitido (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_precio_inventado_no_es_campo_admitido) ... ok
+test_sku_inventado_no_llega_al_pedido (test_validacion_interpretacion.PruebasValidacionInterpretacion.test_sku_inventado_no_llega_al_pedido) ... ok
+
+----------------------------------------------------------------------
+Ran 66 tests in 2.188s
+
+OK

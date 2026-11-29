@@ -7,6 +7,8 @@ services:
       NOVADISTRIBUIDORA_INSUMOS: /insumos
       PYTHONDONTWRITEBYTECODE: "1"
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "3"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "0"
     volumes:
       - ./insumos:/insumos:ro
     ports:

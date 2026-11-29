@@ -102,3 +102,69 @@ Evidencias:
 - evidencia/recuperacion_mlflow.txt
 
 Esta prueba no realizó solicitudes a OpenRouter.
+
+## Actualización consolidada: dos arquitecturas sin nuevas generaciones
+
+Se conserva el intérprete con prompt v2 y se comparan dos arquitecturas:
+
+| Alternativa | Tratamiento del plan LLM | Ventaja | Limitación |
+|---|---|---|---|
+| base | Utiliza los candidatos propuestos por el LLM | Menor trabajo Python | Puede confirmar una presentación omitida, como D028 |
+| verificada | Expande menciones genéricas mediante nombres y alias del catálogo | Puede detectar candidatos omitidos; no usa disponibilidad para elegir | La verificación es conservadora y no resuelve todo el lenguaje informal |
+
+La variante entregada por defecto es `verificada`. Puede seleccionarse
+`LLM_VARIANTE=base` en .env y recrear la API para reproducir el comportamiento
+anterior. No deben mezclarse ambas configuraciones en una evaluación.
+
+La comparación propuesta reutiliza planes reales recuperados de trazas
+MLflow y verifica primero que la arquitectura base reproduzca el resultado
+HTTP original. Ambas variantes procesan exactamente el mismo plan. Se mide
+la calidad estructurada y el tiempo del procesamiento Python. Se conservan
+la latencia HTTP y los tokens originales como contexto compartido.
+
+El costo adicional de generación del replay es USD 0 porque no se hacen
+llamadas al LLM. Esto no significa que una nueva inferencia siempre tenga
+costo cero. La latencia Python del replay no equivale a la latencia completa
+con el proveedor. Los casos sin trazas recuperables se excluyen y se reporta
+la cobertura, sin completar ni inventar registros.
+
+Los resultados se guardan en evidencia/comparacion_arquitecturas.json y
+.jsonl y se registran como dos runs en MLflow, si el servidor está disponible.
+La selección final debe revisarse a partir de esos resultados, sin afirmar
+que corrige todos los casos ocultos. D028 original permanece en la evidencia.
+
+## Correcciones adicionales y validación
+
+Una corrección explícita a una cantidad no convertible ya no conserva
+silenciosamente la cantidad anterior. Se deriva a revisión.
+
+Se valida también el esquema de respuesta de la API, incluyendo coherencia
+entre total, subtotales y estado. El mensaje comercial se genera mediante
+plantillas deterministas basadas en los importes calculados. Esta decisión
+reduce promesas e importes inventados; el LLM interpreta el lenguaje.
+
+Se corrigió la referencia de P004: C001 visita lunes y jueves. Un miércoles
+a las 14:00 pasa a recibirse el jueves y la primera visita posterior es el
+lunes 30 de noviembre de 2026, no el jueves siguiente. La referencia anterior
+se había escrito manualmente y se detectó al probar los ocho casos propios
+con planes controlados. Estas pruebas no equivalen a evaluar el LLM sobre
+los ocho mensajes.
+
+Las dependencias OpenTelemetry están fijadas por compatibilidad con MLflow
+2.22.0. La persistencia de trazas exitosas y fallidas ya se comprobó en el
+entorno del proyecto. Los fallos históricos no se vuelven a etiquetar como
+éxitos ni se recrean como si fueran trazas originales.
+
+## Selección después del replay corregido
+
+Se selecciona la arquitectura verificada: obtuvo 31 coincidencias en
+31 planes reales recuperados. La base obtuvo 30 en los mismos 31 planes.
+
+La corrección de la presentación quintal eliminó la regresión D013.
+Se conserva la comparación anterior para documentar ese hallazgo.
+El replay no realizó nuevas generaciones y su costo adicional de LLM
+fue USD 0. La latencia Python se reporta separada de la latencia HTTP
+original compartida.
+
+La selección se apoya en casos de desarrollo conocidos. No demuestra
+exactitud del 100% en mensajes nuevos ni completa los 84 casos oficiales.

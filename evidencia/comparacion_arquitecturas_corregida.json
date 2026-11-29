@@ -1,0 +1,30 @@
+{
+  "metodo": "Replay pareado de planes LLM reales; misma interpretación para ambas arquitecturas. No son nuevas generaciones ni una evaluación independiente de los 84 casos.",
+  "casos_pareados": 31,
+  "http_200_en_archivo_origen": 31,
+  "llamadas_nuevas_openrouter": 0,
+  "costo_adicional_llm_usd": 0,
+  "variantes": {
+    "base": {
+      "correctos": 30,
+      "total": 31,
+      "coincidencia_pct": 96.77,
+      "latencia_python_media_ms": 0.2932,
+      "latencia_http_original_media_s": 7.818,
+      "costo_llm_adicional_usd": 0,
+      "fallos": [
+        "D028"
+      ]
+    },
+    "verificada": {
+      "correctos": 31,
+      "total": 31,
+      "coincidencia_pct": 100.0,
+      "latencia_python_media_ms": 0.3968,
+      "latencia_http_original_media_s": 7.818,
+      "costo_llm_adicional_usd": 0,
+      "fallos": []
+    }
+  },
+  "nota_costo": "El replay no genera tokens. El costo original y los tokens son compartidos, no se suman como dos consumos. Los tokens recuperados se conservan por caso; no se inventan valores ausentes."
+}

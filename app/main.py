@@ -5,7 +5,7 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException
 
 from app.catalogo import Catalogo, ClienteNoExiste
-from app.esquemas import SolicitudPedido
+from app.esquemas import SolicitudPedido, RespuestaPedido
 
 
 class InterpreteNoDisponible(RuntimeError):
@@ -81,7 +81,7 @@ def health():
     return {"estado": "ok"}
 
 
-@app.post("/v1/pedidos/interpretar")
+@app.post("/v1/pedidos/interpretar", response_model=RespuestaPedido)
 def interpretar_pedido(
     solicitud: SolicitudPedido,
     catalogo=Depends(obtener_catalogo),

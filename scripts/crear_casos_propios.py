@@ -77,7 +77,7 @@ casos = [
         ["Una de agua pura cristal 600 ml, por favor."],
         esperado(
             [linea("B07", 1, 60, 0, 60)], 60,
-            fecha="2026-12-03",
+            fecha="2026-11-30",
         ),
         fecha="2026-11-25T14:00",
     ),
